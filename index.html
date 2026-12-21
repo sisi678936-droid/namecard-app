@@ -840,7 +840,18 @@
     <div class="unified-nav-tabs">
       <button class="u-tab-btn active" id="navBtnConsult" onclick="switchMainTab('consult')">📋 고객 상담 + 기대출 정리기</button>
       <button class="u-tab-btn" id="navBtnCards" onclick="switchMainTab('cards')">🪪 소상공인시장진흥공단 명함 (SMS/PNG)</button>
+      <button class="u-tab-btn" id="navBtnQuickSend" type="button" onclick="quickSendConsultWithCard()" style="background:#059669;color:#fff;border-color:#059669;">📤 명함+상담내용 바로 보내기</button>
     </div>
+    <script>
+      function quickSendConsultWithCard() {
+        try { if (typeof pasteConsultToSms === 'function') pasteConsultToSms(); } catch (e) {}
+        try { if (typeof switchMainTab === 'function') switchMainTab('cards'); } catch (e) {}
+        setTimeout(function () {
+          var btn = document.getElementById('btnOpenSmsApp');
+          if (btn) btn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 120);
+      }
+    </script>
     <span class="u-nav-badge">100% 오프라인 통합 실행</span>
   </nav>
 
